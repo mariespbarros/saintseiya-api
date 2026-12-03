@@ -1,0 +1,14 @@
+[
+  { "id": 1,  "nome": "mu",               "nomeCompleto": "Mu de Áries",                "categoria": "ouro", "signo": "Áries",       "casa": "1ª Casa",  "golpe": "Extinção Estelar" },
+  { "id": 2,  "nome": "aldebaran",        "nomeCompleto": "Aldebaran de Touro",         "categoria": "ouro", "signo": "Touro",       "casa": "2ª Casa",  "golpe": "Grande Chifre" },
+  { "id": 3,  "nome": "saga",             "nomeCompleto": "Saga de Gêmeos",             "categoria": "ouro", "signo": "Gêmeos",      "casa": "3ª Casa",  "golpe": "Explosão Galáctica" },
+  { "id": 4,  "nome": "mascara-da-morte", "nomeCompleto": "Máscara da Morte de Câncer", "categoria": "ouro", "signo": "Câncer",      "casa": "4ª Casa",  "golpe": "Ondas do Inferno" },
+  { "id": 5,  "nome": "aioria",           "nomeCompleto": "Aioria de Leão",             "categoria": "ouro", "signo": "Leão",        "casa": "5ª Casa",  "golpe": "Relâmpago de Plasma" },
+  { "id": 6,  "nome": "shaka",            "nomeCompleto": "Shaka de Virgem",            "categoria": "ouro", "signo": "Virgem",      "casa": "6ª Casa",  "golpe": "Tesouro do Céu" },
+  { "id": 7,  "nome": "dohko",            "nomeCompleto": "Dohko de Libra",             "categoria": "ouro", "signo": "Libra",       "casa": "7ª Casa",  "golpe": "Cólera dos Cem Dragões" },
+  { "id": 8,  "nome": "milo",             "nomeCompleto": "Milo de Escorpião",          "categoria": "ouro", "signo": "Escorpião",   "casa": "8ª Casa",  "golpe": "Agulha Escarlate" },
+  { "id": 9,  "nome": "aioros",           "nomeCompleto": "Aioros de Sagitário",        "categoria": "ouro", "signo": "Sagitário",   "casa": "9ª Casa",  "golpe": "Trovão Atômico" },
+  { "id": 10, "nome": "shura",            "nomeCompleto": "Shura de Capricórnio",       "categoria": "ouro", "signo": "Capricórnio", "casa": "10ª Casa", "golpe": "Excalibur" },
+  { "id": 11, "nome": "camus",            "nomeCompleto": "Camus de Aquário",           "categoria": "ouro", "signo": "Aquário",     "casa": "11ª Casa", "golpe": "Execução Aurora" },
+  { "id": 12, "nome": "afrodite",         "nomeCompleto": "Afrodite de Peixes",         "categoria": "ouro", "signo": "Peixes",      "casa": "12ª Casa", "golpe": "Rosas Diabólicas Reais" }
+]

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saint Seiya API · Galeria dos Cavaleiros</title>
+  <meta name="description" content="API e galeria pixel art dos Cavaleiros do Zodíaco. Projeto de fã, sem fins lucrativos.">
+
+  <!-- Fontes pixeladas do Google Fonts:
+       Press Start 2P para títulos e botões, VT323 para textos. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <p class="topo__selo">Projeto de fã</p>
+    <h1 class="topo__titulo">Saint Seiya <span>API</span></h1>
+    <p class="topo__subtitulo">Galeria pixel art dos Cavaleiros do Zodíaco</p>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ===== COMO USAR A API ===== -->
+    <section class="caixa api" aria-labelledby="api-titulo">
+      <h2 id="api-titulo" class="caixa__titulo">Como usar a API</h2>
+      <ul class="api__lista">
+        <li><code>GET /api/personagens</code> <span>lista todos</span></li>
+        <li><code>GET /api/personagens?categoria=ouro</code> <span>filtra por categoria</span></li>
+        <li><code>GET /api/personagens/shaka</code> <span>busca por nome ou id</span></li>
+        <li><code>GET /imagem/shaka</code> <span>devolve só a imagem</span></li>
+      </ul>
+      <p class="api__links">
+        Teste: <a href="/api/personagens/shaka" target="_blank" rel="noopener">JSON do Shaka</a>
+        · <a href="/imagem/shaka" target="_blank" rel="noopener">imagem do Shaka</a>
+        · <a href="/api" target="_blank" rel="noopener">todas as rotas</a>
+      </p>
+    </section>
+
+    <!-- ===== BUSCA E FILTROS ===== -->
+    <section class="controles" aria-label="Busca e filtros">
+      <label class="busca">
+        <span class="busca__rotulo">Buscar</span>
+        <input id="campo-busca" class="busca__campo" type="search"
+               placeholder="nome, signo ou golpe..." autocomplete="off">
+      </label>
+
+      <!-- data-categoria: o JS lê esse valor para saber qual filtro aplicar.
+           O <span class="contador"> recebe a quantidade de cada categoria. -->
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        <button class="botao botao--ativo" data-categoria="" aria-pressed="true">
+          Todos <span class="contador"></span>
+        </button>
+        <button class="botao botao--ouro" data-categoria="ouro" aria-pressed="false">
+          Ouro <span class="contador"></span>
+        </button>
+        <button class="botao botao--prata" data-categoria="prata" aria-pressed="false">
+          Prata <span class="contador"></span>
+        </button>
+        <button class="botao botao--bronze" data-categoria="bronze" aria-pressed="false">
+          Bronze <span class="contador"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Mensagens de "carregando", "nada encontrado" e erros.
+         aria-live faz leitores de tela anunciarem a mudança. -->
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <!-- ===== GALERIA (preenchida pelo JS) ===== -->
+    <section id="galeria" class="galeria" aria-label="Cavaleiros"></section>
+
+  </main>
+
+  <!-- ===== DETALHES DO CAVALEIRO (janela) ===== -->
+  <dialog id="detalhes" class="detalhes">
+    <button class="detalhes__fechar botao" data-fechar aria-label="Fechar">X</button>
+    <div id="detalhes-conteudo"></div>
+  </dialog>
+
+  <!-- ===== CRÉDITOS ===== -->
+  <footer class="rodape">
+    <h2 class="rodape__titulo">Créditos</h2>
+    <p>
+      <strong>Saint Seiya (Os Cavaleiros do Zodíaco)</strong> foi criado por
+      <strong>Masami Kurumada</strong>. Os direitos da obra e dos personagens
+      pertencem à <strong>Shueisha</strong> e à <strong>Toei Animation</strong>.
+    </p>
+    <p>
+      Este é um <strong>projeto de fã, sem fins lucrativos</strong>, e não tem
+      nenhuma ligação oficial com Masami Kurumada, a Shueisha, a Toei Animation
+      ou outros detentores dos direitos.
+    </p>
+  </footer>
+
+  <!-- O JS vem por último para o HTML já existir quando ele rodar. -->
+  <script src="js/app.js"></script>
+</body>
+</html>

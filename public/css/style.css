@@ -1,0 +1,421 @@
+/* =====================================================================
+   SAINT SEIYA API · ESTILO PIXEL ART
+   Organização:
+     1. Variáveis (paleta e medidas)
+     2. Base
+     3. Cabeçalho
+     4. Caixas e seção da API
+     5. Busca e botões
+     6. Galeria e cards
+     7. Janela de detalhes
+     8. Rodapé
+     9. Responsivo
+   ===================================================================== */
+
+
+/* ---------- 1. VARIÁVEIS ---------- */
+/* Variáveis CSS (--nome) guardam valores para reaproveitar.
+   Trocar uma cor aqui muda o site inteiro. */
+:root {
+  /* Fundo: o "cosmo" */
+  --cosmo: #0d0b2a;
+  --cosmo-claro: #1c1850;
+  --cosmo-borda: #3a3380;
+
+  /* Armaduras */
+  --ouro: #f2c230;
+  --ouro-escuro: #9c6a08;
+  --prata: #cfd6e6;
+  --prata-escuro: #6c7690;
+  --bronze: #d48a45;
+  --bronze-escuro: #7a4518;
+
+  --texto: #f5efdc;
+  --texto-suave: #b9b4d6;
+  --erro: #ff6b6b;
+  --sombra: #000;
+
+  /* Medidas */
+  --px: 4px; /* o tamanho de "1 pixel" do nosso estilo */
+  --fonte-titulo: "Press Start 2P", "Courier New", monospace;
+  --fonte-texto: "VT323", "Courier New", monospace;
+}
+
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; } /* a borda conta dentro da largura */
+
+body {
+  margin: 0;
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 22px;
+  line-height: 1.3;
+  /* Céu estrelado feito só com CSS: vários pontinhos repetidos. */
+  background-color: var(--cosmo);
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 90px 120px, #ffe9a8 50%, transparent 51%),
+    radial-gradient(2px 2px at 160px 60px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 230px 170px, #b9c4ff 50%, transparent 51%);
+  background-size: 260px 220px;
+}
+
+/* Imagens pixel art: sem suavizar ao aumentar (mantém os "quadradinhos"). */
+img { image-rendering: pixelated; }
+
+a { color: var(--ouro); }
+a:hover { color: #fff; }
+
+code {
+  font-family: var(--fonte-texto);
+  font-size: 1em;
+  color: var(--ouro);
+}
+
+/* Contorno visível ao navegar pelo teclado (acessibilidade). */
+:focus-visible {
+  outline: var(--px) dashed var(--ouro);
+  outline-offset: var(--px);
+}
+
+.conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+
+/* ---------- 3. CABEÇALHO ---------- */
+.topo {
+  text-align: center;
+  padding: 40px 16px 24px;
+}
+
+.topo__selo {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 12px;
+  font-family: var(--fonte-titulo);
+  font-size: 10px;
+  color: var(--cosmo);
+  background: var(--bronze);
+  box-shadow: var(--px) var(--px) 0 var(--sombra);
+}
+
+.topo__titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(22px, 5vw, 44px); /* cresce com a tela, entre 22 e 44px */
+  color: var(--ouro);
+  /* Sombra em "degraus", sem desfoque: cara de jogo antigo. */
+  text-shadow:
+    var(--px) var(--px) 0 var(--ouro-escuro),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--sombra);
+}
+
+.topo__titulo span { color: var(--prata); }
+
+.topo__subtitulo {
+  margin: 16px 0 0;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 4. CAIXAS E SEÇÃO DA API ---------- */
+/* .caixa: moldura retrô usada em vários blocos. */
+.caixa {
+  background: var(--cosmo-claro);
+  border: var(--px) solid var(--cosmo-borda);
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--sombra);
+  padding: 16px 20px;
+}
+
+.caixa__titulo {
+  margin: 0 0 12px;
+  font-family: var(--fonte-titulo);
+  font-size: 13px;
+  color: var(--prata);
+}
+
+.api { margin-bottom: 24px; }
+
+.api__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.api__lista li::before {
+  content: "\25B6  "; /* triângulo ▶ */
+  color: var(--ouro);
+}
+
+.api__lista span { color: var(--texto-suave); }
+
+.api__links { margin: 12px 0 0; }
+
+
+/* ---------- 5. BUSCA E BOTÕES ---------- */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.busca {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 260px; /* ocupa o espaço livre, mínimo 260px */
+}
+
+.busca__rotulo {
+  font-family: var(--fonte-titulo);
+  font-size: 11px;
+  color: var(--prata);
+}
+
+.busca__campo {
+  font: inherit;
+  color: var(--texto);
+  background: var(--cosmo);
+  border: var(--px) solid var(--prata-escuro);
+  padding: 8px 12px;
+  box-shadow: inset var(--px) var(--px) 0 var(--sombra);
+}
+
+.busca__campo:focus { border-color: var(--ouro); outline: none; }
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Botão retrô: borda grossa e sombra dura que "afunda" ao clicar. */
+.botao {
+  --cor: var(--cosmo-borda);
+  --cor-escura: var(--cosmo);
+  font-family: var(--fonte-titulo);
+  font-size: 11px;
+  color: var(--texto);
+  background: var(--cosmo-claro);
+  border: var(--px) solid var(--cor);
+  box-shadow: var(--px) var(--px) 0 var(--sombra);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 0.05s;
+}
+
+.botao:hover { background: var(--cor-escura); }
+
+.botao:active {
+  transform: translate(var(--px), var(--px));
+  box-shadow: none;
+}
+
+/* Cada categoria muda só as variáveis de cor. */
+.botao--ouro   { --cor: var(--ouro);   --cor-escura: var(--ouro-escuro); }
+.botao--prata  { --cor: var(--prata);  --cor-escura: var(--prata-escuro); }
+.botao--bronze { --cor: var(--bronze); --cor-escura: var(--bronze-escuro); }
+
+/* Botão selecionado: preenchido com a cor da categoria. */
+.botao--ativo {
+  background: var(--cor);
+  color: var(--cosmo);
+}
+.botao--ativo:not(.botao--ouro):not(.botao--prata):not(.botao--bronze) {
+  --cor: var(--texto);
+}
+
+.contador { opacity: 0.8; }
+
+.status {
+  min-height: 1.3em;
+  margin: 8px 0 16px;
+  color: var(--texto-suave);
+}
+.status--erro { color: var(--erro); }
+
+
+/* ---------- 6. GALERIA E CARDS ---------- */
+/* Grade responsiva: cabem quantas colunas der, cada uma com 200px no mínimo. */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  /* Cor da categoria; muda com data-categoria (abaixo). */
+  --cor: var(--prata);
+  --cor-escura: var(--prata-escuro);
+
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--cosmo-claro);
+  border: var(--px) solid var(--cor);
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--sombra);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.card[data-categoria="ouro"]   { --cor: var(--ouro);   --cor-escura: var(--ouro-escuro); }
+.card[data-categoria="prata"]  { --cor: var(--prata);  --cor-escura: var(--prata-escuro); }
+.card[data-categoria="bronze"] { --cor: var(--bronze); --cor-escura: var(--bronze-escuro); }
+
+/* Ao passar o mouse, o card "sobe" um pixel. */
+.card:hover { transform: translate(calc(var(--px) * -1), calc(var(--px) * -1)); }
+
+.card__moldura {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 230px;
+  padding: 12px;
+  /* Fundo xadrez discreto atrás do personagem. */
+  background:
+    repeating-conic-gradient(var(--cosmo) 0 25%, #15123c 0 50%) 0 0 / 16px 16px;
+  border-bottom: var(--px) solid var(--cor);
+}
+
+.card__imagem {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card__info { padding: 12px; }
+
+.card__numero {
+  font-family: var(--fonte-titulo);
+  font-size: 10px;
+  color: var(--cor);
+}
+
+.card__nome {
+  margin: 6px 0 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.card__dados {
+  margin: 0;
+  font-size: 20px;
+  color: var(--texto-suave);
+}
+
+/* Etiqueta da categoria (OURO, PRATA, BRONZE). */
+.etiqueta {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-size: 9px;
+  padding: 4px 6px;
+  color: var(--cosmo);
+  background: var(--cor);
+  text-transform: uppercase;
+}
+
+
+/* ---------- 7. JANELA DE DETALHES ---------- */
+.detalhes {
+  --cor: var(--ouro);
+  width: min(640px, 92vw);
+  color: var(--texto);
+  background: var(--cosmo-claro);
+  border: var(--px) solid var(--cor);
+  box-shadow: calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--sombra);
+  padding: 24px;
+}
+
+.detalhes[data-categoria="prata"]  { --cor: var(--prata); }
+.detalhes[data-categoria="bronze"] { --cor: var(--bronze); }
+
+/* Fundo escurecido atrás da janela. */
+.detalhes::backdrop { background: rgba(5, 4, 20, 0.8); }
+
+.detalhes__fechar {
+  float: right;
+  padding: 6px 10px;
+}
+
+.detalhes__corpo {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.detalhes__imagem {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.detalhes__nome {
+  margin: 8px 0 12px;
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cor);
+}
+
+.detalhes__dados { margin: 0 0 12px; }
+.detalhes__dados dt { color: var(--texto-suave); }
+.detalhes__dados dd { margin: 0 0 6px; }
+
+.detalhes__links {
+  font-size: 18px;
+  word-break: break-all; /* quebra URLs longas */
+}
+
+
+/* ---------- 8. RODAPÉ ---------- */
+.rodape {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  border-top: var(--px) dashed var(--cosmo-borda);
+  color: var(--texto-suave);
+  font-size: 20px;
+}
+
+.rodape__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 12px;
+  color: var(--ouro);
+}
+
+.rodape strong { color: var(--texto); }
+
+
+/* ---------- 9. RESPONSIVO ---------- */
+/* Telas até 600px (celular). */
+@media (max-width: 600px) {
+  body { font-size: 20px; }
+
+  .galeria {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .card__moldura { height: 180px; }
+  .card__nome { font-size: 10px; }
+
+  .botao { font-size: 9px; padding: 8px; }
+
+  /* Na janela de detalhes, imagem em cima e texto embaixo. */
+  .detalhes__corpo { grid-template-columns: 1fr; }
+  .detalhes__imagem { max-height: 240px; }
+}
